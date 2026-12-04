@@ -7,6 +7,19 @@
 
 Un scraper de e-commerce profesional que extrae catálogos de productos, precios e información de stock usando la API de Firecrawl. Ideal para análisis de mercado, comparación de precios y monitoreo de inventario.
 
+## Inicio rápido (2 minutos)
+
+Probá el scraper en 2 minutos sin registrarte en Firecrawl:
+
+```bash
+git clone https://github.com/RanuK12/firecrawl-ecom-scraper.git
+cd firecrawl-ecom-scraper
+pip install -r requirements.txt
+python3 -m scraper --demo --output output.csv
+```
+
+Verás `output.csv` generado con datos de muestra. El formato es el mismo que [`sample_output.csv`](sample_output.csv).
+
 ## Quick Start
 
 Prueba el scraper en 2 minutos sin registrarte en Firecrawl:
@@ -18,7 +31,7 @@ cp .env.example .env
 
 2. Ejecuta el scraper en modo demo (sin API key):
 ```bash
-python scraper.py --demo --output output.csv
+python3 -m scraper --demo --output output.csv
 ```
 
 3. Verás `output.csv` generado en la carpeta del proyecto con los datos de muestra. Puedes ver el formato esperado en [`sample_output.csv`](sample_output.csv).
@@ -72,14 +85,14 @@ OUTPUT_CSV=output.csv
 
 Ejecuta el scraper en un sitio de prueba:
 ```bash
-python scraper.py
+python3 -m scraper
 ```
 
 ### Ejemplo con Parámetros Personalizados
 
 Scrapea un sitio específico con salida personalizada:
 ```bash
-python scraper.py --url https://example.com/products --output custom_products.csv --no-rich
+python3 -m scraper --url https://example.com/products --output custom_products.csv --no-rich
 ```
 
 ### Modo Demo (¡Sin API Key!)

@@ -1,88 +1,58 @@
-# Firecrawl E-commerce Scraper - Usage Examples
+# Ejemplos de uso
 
-This file provides practical examples to help users understand how to use the scraper effectively.
+El scraper tiene dos modos: **demo** (sin API key, datos de prueba) y **producción** (con tu clave de Firecrawl).
 
-## Basic Usage
-
-### Example 1: Scraping a Simple E-commerce Site
+## 1. Demo rápido (2 minutos, sin instalar nada extra)
 
 ```bash
-# First, copy the environment file and add your API key
+# Cloná el repo
+git clone https://github.com/RanuK12/firecrawl-ecom-scraper.git
+cd firecrawl-ecom-scraper
+
+# Instalá dependencias
+pip install -r requirements.txt
+
+# Ejecutá en modo demo (usa datos de prueba, no necesita API key)
+python3 -m scraper --demo --output productos_demo.csv
+```
+
+Esto genera `productos_demo.csv` con productos de ejemplo. Listo para ver el formato de salida antes de comprar/usar.
+
+## 2. Producción (con tu clave de Firecrawl)
+
+```bash
+# Copiá el archivo de ejemplo de variables de entorno
 cp .env.example .env
-# Edit .env and add: FIRECRAWL_API_KEY=your_actual_api_key
+# Edité .env y pegá tu FIRECRAWL_API_KEY (gratis en https://firecrawl.dev)
 
-# Run the scraper on a sample e-commerce site
-python3 scraper.py --url "https://example-ecommerce-store.com" --key "your_firecrawl_api_key"
+# Ejecutá contra un sitio real
+python3 -m scraper \
+  --url https://webscraper.io/test-sites/e-commerce/static \
+  --output productos.csv \
+  --format csv
 ```
 
-### Example 2: Saving Results to a Custom File
+Opciones útiles:
+- `--limit 50` → tope de productos a guardar
+- `--format json` → salida en JSON
+- `--pretty` → JSON con indentación
+- `--no-rich` → salida en texto plano (útil en CI/cron)
+- `--version` → muestra la versión
+
+## 3. Salida de muestra
+
+El repo incluye `sample_output.csv` con el formato exacto que produce el scraper:
+
+| name | price | stock | description |
+|------|-------|-------|-------------|
+| Sample Shirt | 19.99 | 100 | A comfortable cotton shirt |
+| Sample Shoes | 49.99 | 50 | Durable running shoes |
+| ... | ... | ... | ... |
+
+## 4. Script de demostración
+
+También está `run_demo.sh` que hace todo automáticamente:
 
 ```bash
-python3 scraper.py --url "https://example-store.com" --key "your_api_key" --output "my_products.csv"
+./run_demo.sh
 ```
-
-### Example 3: Exporting as JSON
-
-```bash
-python3 scraper.py --url "https://example-store.com" --key "your_api_key" --format json
-```
-
-### Example 4: Pretty-printed JSON Output
-
-```bash
-python3 scraper.py --url "https://example-store.com" --key "your_api_key" --format json --pretty
-```
-
-### Example 5: Limiting Results
-
-```bash
-# Only save the first 20 products
-python3 scraper.py --url "https://example-store.com" --key "your_api_key" --limit 20
-```
-
-### Example 6: Quiet Mode
-
-```bash
-# Only show warnings and errors
-python3 scraper.py --url "https://example-store.com" --key "your_api_key" --quiet
-```
-
-## Sample Output
-
-The scraper produces a CSV file with the following columns:
-
-```csv
-name,price,stock,description
-"Wireless Headphones","99.99","25","High-quality wireless headphones with noise cancellation"
-"Smartphone","599.99","15","Latest smartphone with advanced camera system"
-"Laptop","1299.99","8","Powerful laptop for professionals and gamers"
-"Smart Watch","249.99","32","Feature-rich smartwatch with health tracking"
-"Tablet","399.99","12","10-inch tablet perfect for work and entertainment"
-```
-
-## Troubleshooting
-
-### Common Error Messages
-
-1. **"Unauthorized: Invalid token"**
-   - Solution: Make sure your Firecrawl API key is correct in the `.env` file.
-
-2. **"Failed to scrape"**
-   - Solution: The website may be blocking requests or may not be compatible with Firecrawl.
-
-3. **"No products found"**
-   - Solution: The website may not have a product structure that the scraper can detect.
-
-### Getting a Firecrawl API Key
-
-1. Visit [https://www.firecrawl.dev/](https://www.firecrawl.dev/)
-2. Sign up for an account
-3. Get your API key from the dashboard
-4. Add it to your `.env` file: `FIRECRAWL_API_KEY=your_key_here`
-
-## Next Steps
-
-1. Try the scraper on a real e-commerce site
-2. Modify the output format for your specific needs
-3. Integrate the scraper into your data pipeline
-4. Extend the functionality for custom data extraction
