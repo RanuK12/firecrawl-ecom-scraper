@@ -25,10 +25,15 @@ Thumbs.db
 # Aider
 .aider*
 
-# Output files
+# Output files (except the committed sample)
 *.csv
+!sample_output.csv
 *.json
 *.pyc
+
+# Environment variables (never commit real secrets)
+.env
+.env.local
 
 # Coverage artifacts
 .coverage
