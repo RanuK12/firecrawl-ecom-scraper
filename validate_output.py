@@ -13,6 +13,59 @@ from pathlib import Path
 EXPECTED_HEADERS = ["name", "price", "stock", "description"]
 
 
+def parse_price(value: str):
+    """Convierte un string de precio a float. Soporta 19.99, 19,99, 1.200,50 y $1,200.50."""
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    cleaned = text.replace("$", "").replace(" ", "")
+    # Formato europeo: 1.200,50 -> 1200.50
+    if "," in cleaned and "." in cleaned:
+        if cleaned.rfind(",") > cleaned.rfind("."):
+            cleaned = cleaned.replace(".", "").replace(",", ".")
+        else:
+            cleaned = cleaned.replace(",", "")
+    elif "," in cleaned:
+        cleaned = cleaned.replace(",", ".")
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def validate_csv(path: str):
+    """Valida un CSV y devuelve lista de errores (vacía si es válido)."""
+    errors = []
+    file = Path(path)
+    if not file.exists():
+        return [f"Archivo no encontrado: {path}"]
+    try:
+        with file.open(newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            headers = reader.fieldnames or []
+            missing = [c for c in EXPECTED_HEADERS if c not in headers]
+            if missing:
+                errors.append(f"Columnas faltantes: {missing}")
+            for i, row in enumerate(reader, start=2):
+                for col in EXPECTED_HEADERS:
+                    if col not in row or not row.get(col) or not str(row[col]).strip():
+                        errors.append(f"Fila {i}: celda vacía en '{col}'")
+                        continue
+                    if col == "price":
+                        if parse_price(row[col]) is None:
+                            errors.append(f"Fila {i}: precio inválido '{row[col]}'")
+                    elif col == "stock":
+                        try:
+                            int(str(row[col]).strip())
+                        except (ValueError, TypeError):
+                            errors.append(f"Fila {i}: stock no es entero '{row[col]}'")
+    except Exception as exc:
+        return [f"Error leyendo el CSV: {exc}"]
+    return errors
+
+
 def validate(path: str) -> bool:
     file = Path(path)
     if not file.exists():
@@ -45,7 +98,7 @@ def validate(path: str) -> bool:
         return False
 
     if errors:
-        print(f"❌ {len(errores)} error(es) encontrado(s):") if False else None
+        print(f"❌ {len(errors)} error(es) encontrado(s):")
         for err in errors[:10]:
             print(f"   - {err}")
         if len(errors) > 10:

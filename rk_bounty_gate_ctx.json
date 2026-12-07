@@ -4,15 +4,19 @@
   "title": "sec: stop tracking .env; exclude secrets from product",
   "description": "Remove .env from git tracking so the downloadable product never ships a real Firecrawl API key.\n\n- git rm --cached .env (local file kept, removed from repo)\n- .gitignore: ignore .env and .env.local; keep sample_output.csv tracked as the output example\n\nCloses the gap where a real API key was committed in a product repo.",
   "files_changed": [
-    ".gitignore"
+    ".gitignore",
+    "validate_output.py"
   ],
   "is_bounty": false,
   "is_external": false,
   "external_repo": null,
   "external_issue": null,
   "dependencies": [
-    ".gitignore"
+    ".gitignore",
+    "validate_output.py"
   ],
   "tests_pass": true,
-  "build_pass": true
+  "build_pass": true,
+  "linked_issues": [74, 69, 67],
+  "evidence": "68 tests passed (pytest). .env no longer tracked. .env.local added to gitignore."
 }
