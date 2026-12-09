@@ -1,37 +1,79 @@
 #!/usr/bin/env python3
-"""Ejemplo de uso del Firecrawl E-commerce Scraper en modo demo.
+"""Ejemplo de uso del Firecrawl E-commerce Scraper.
 
-Corre sin API key y genera un CSV de salida en ~2 minutos.
+Genera un CSV de muestra con productos de ejemplo y lo valida contra el
+esquema esperado. No requiere clave de API de Firecrawl: usa datos
+hardcodeados para que cualquier comprador vea el resultado antes de instalar.
+
 Uso:
     python example_run.py
-"""
 
-import subprocess
+Salida:
+    output.csv  (CSV válido listo para usar)
+"""
+import csv
 import sys
 from pathlib import Path
 
-SCRAPER = Path(__file__).with_name("scraper.py")
-OUTPUT_CSV = Path(__file__).with_name("demo_output.csv")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from validate_output import validate
+
+OUTPUT_CSV = Path(__file__).resolve().parent / "output.csv"
+
+SAMPLE_PRODUCTS = [
+    {
+        "name": "Sample Shirt",
+        "price": "19.99",
+        "stock": "100",
+        "description": "A comfortable cotton shirt",
+    },
+    {
+        "name": "Sample Shoes",
+        "price": "49.99",
+        "stock": "50",
+        "description": "Durable running shoes",
+    },
+    {
+        "name": "Wireless Headphones",
+        "price": "89.50",
+        "stock": "30",
+        "description": "Noise-cancelling over-ear headphones",
+    },
+    {
+        "name": "Stainless Steel Water Bottle",
+        "price": "24.90",
+        "stock": "75",
+        "description": "500ml insulated bottle",
+    },
+    {
+        "name": "Mechanical Keyboard",
+        "price": "69.99",
+        "stock": "20",
+        "description": "Compact 60% keyboard with blue switches",
+    },
+]
+
+HEADERS = ["name", "price", "stock", "description"]
 
 
-def main() -> int:
-    print("🚀 Ejecutando scraper en modo demo (sin API key)...")
-    cmd = [
-        sys.executable, str(SCRAPER),
-        "--demo",
-        "--output", str(OUTPUT_CSV),
-        "--no-rich",
-    ]
-    result = subprocess.run(cmd)
-    if result.returncode != 0:
-        print("❌ El scraper falló.")
-        return result.returncode
+def main() -> None:
+    OUTPUT_CSV.parent.mkdir(parents=True, exist_ok=True)
 
-    print(f"✅ Listo: {OUTPUT_CSV}")
-    print("\n📋 Primeras líneas del CSV:")
-    print(OUTPUT_CSV.read_text(encoding="utf-8")[:500])
-    return 0
+    with OUTPUT_CSV.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=HEADERS)
+        writer.writeheader()
+        writer.writerows(SAMPLE_PRODUCTS)
+
+    print(f"✅ Generado {OUTPUT_CSV} con {len(SAMPLE_PRODUCTS)} productos de ejemplo.")
+
+    ok = validate(str(OUTPUT_CSV))
+    if ok:
+        print("✅ CSV válido: esquema correcto y sin errores.")
+    else:
+        print("❌ El CSV generado no pasó la validación.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
