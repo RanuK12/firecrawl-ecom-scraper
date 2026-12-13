@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 SCRAPER = Path(__file__).with_name("scraper.py")
-OUTPUT_CSV = Path(__file__).with_name("demo_output.csv")
+OUTPUT_CSV = Path(__file__).with_name("example_output.csv")
 
 
 def main() -> int:
