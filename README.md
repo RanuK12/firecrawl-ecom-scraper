@@ -21,7 +21,7 @@ cp .env.example .env
 python scraper.py --demo --output output.csv
 ```
 
-3. Verás `output.csv` generado en la carpeta del proyecto con los datos de muestra. Puedes ver el formato esperado en [`sample_output.csv`](sample_output.csv).
+3. Verás `output.csv` generado en la carpeta del proyecto con los datos de muestra. Puedes ver el formato esperado en [`demo_output.csv`](demo_output.csv).
 
 ---
 
